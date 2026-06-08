@@ -1,0 +1,1463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nordstrom Benefits</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+<script>
+// Auth gate: redirect to login if not authenticated
+if (!sessionStorage.getItem('nordstrom_auth')) {
+  window.location.href = '../auth.html';
+}
+</script>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { overflow-x: hidden; scroll-behavior: smooth; }
+body { overflow-x: hidden; width: 100%; }
+
+:root {
+  /* Nordstrom Brand System */
+  --nord-black: #000000;
+  --nord-charcoal: #1A1A1A;
+  --nord-dark: #2C2C2C;
+  --nord-warm: #3D3D3D;
+  --nord-accent: #C4985A;
+  --nord-accent-light: #D4AB6A;
+  --nord-accent-muted: rgba(196,152,90,0.12);
+  --white: #FFFFFF;
+  --off-white: #FAFAF8;
+  --cream: #F5F3EF;
+  --gray-50: #F7F7F5;
+  --gray-100: #EDEDEB;
+  --gray-200: #D4D4D0;
+  --gray-300: #B8B8B4;
+  --gray-400: #8C8C88;
+  --gray-500: #6B6B67;
+  --gray-600: #4A4A47;
+  --gray-700: #333330;
+  --gray-800: #1F1F1D;
+  --success: #2D6A4F;
+  --success-light: #F0F7F3;
+  --radius: 8px;
+  --radius-sm: 6px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --shadow-sm: 0 1px 2px rgba(0,0,0,0.04);
+  --shadow-md: 0 4px 16px rgba(0,0,0,0.06);
+  --shadow-lg: 0 12px 40px rgba(0,0,0,0.08);
+  --shadow-xl: 0 24px 56px rgba(0,0,0,0.10);
+}
+
+body {
+  font-family: 'DM Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  color: var(--nord-charcoal);
+  background: var(--white);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3 { font-family: 'Libre Baskerville', Georgia, serif; line-height: 1.25; }
+h4 { font-family: 'DM Sans', sans-serif; }
+.container { max-width: 1140px; margin: 0 auto; padding: 0 24px; width: 100%; }
+
+/* ══════════════════════
+   NAVIGATION
+   ══════════════════════ */
+.nav {
+  background: var(--white);
+  border-bottom: 1px solid var(--gray-100);
+  padding: 16px 0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  backdrop-filter: blur(16px);
+}
+.nav .container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.nav-logo {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+.nav-wordmark {
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 700;
+  font-size: 20px;
+  letter-spacing: 0.18em;
+  color: var(--nord-black);
+  text-transform: uppercase;
+}
+.nav-divider {
+  width: 1px;
+  height: 22px;
+  background: var(--gray-200);
+  margin: 0 2px;
+}
+.nav-brand {
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 500;
+  font-size: 14px;
+  color: var(--gray-500);
+  letter-spacing: 0.04em;
+}
+.nav-links { display: flex; align-items: center; gap: 28px; }
+.nav-links a {
+  color: var(--gray-600);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--nord-black); }
+
+/* ══════════════════════
+   HERO
+   ══════════════════════ */
+.hero {
+  padding: 64px 0 48px;
+  position: relative;
+  overflow: hidden;
+  background: var(--white);
+}
+.hero::after {
+  content: '';
+  position: absolute;
+  top: -30%;
+  right: -10%;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(196,152,90,0.06) 0%, transparent 70%);
+  border-radius: 50%;
+  pointer-events: none;
+}
+.hero-inner {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: minmax(0, 540px) minmax(420px, 1fr);
+  align-items: stretch;
+  gap: clamp(48px, 5vw, 72px);
+}
+.hero-text {
+  max-width: 540px;
+  display: flex;
+  flex-direction: column;
+}
+.hero-badge {
+  display: inline-flex;
+  align-self: flex-start;
+  align-items: center;
+  gap: 8px;
+  background: var(--cream);
+  border: 1px solid var(--gray-100);
+  border-radius: 100px;
+  padding: 6px 16px;
+  margin-bottom: 16px;
+  color: var(--gray-600);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.hero-badge .dot {
+  width: 7px; height: 7px;
+  background: var(--success);
+  border-radius: 50%;
+  animation: pulse 2s infinite;
+}
+@keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+.laso-wordmark,
+.colonial-wordmark {
+  display: inline-block;
+  object-fit: contain;
+  vertical-align: middle;
+}
+.hero h1 {
+  font-size: 44px;
+  font-weight: 400;
+  color: var(--nord-black);
+  margin-bottom: 14px;
+  letter-spacing: -0.01em;
+}
+.hero h1 em {
+  font-style: italic;
+  color: var(--nord-accent);
+}
+.hero p {
+  font-size: 16px;
+  color: var(--gray-500);
+  line-height: 1.75;
+  margin-bottom: 22px;
+}
+.hero-instructions {
+  width: 100%;
+  max-width: none;
+  background: var(--off-white);
+  border: 1px solid var(--gray-100);
+  border-radius: 22px;
+  padding: 20px 22px;
+  box-shadow: 0 12px 34px rgba(10, 22, 43, 0.06);
+}
+.hero-instructions-label {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--nord-accent);
+  margin-bottom: 6px;
+}
+.hero-instructions-title {
+  font-family: 'Libre Baskerville', Georgia, serif;
+  font-size: 18px;
+  color: var(--nord-black);
+  margin-bottom: 16px;
+}
+.hero-steps {
+  list-style: none;
+  display: grid;
+  gap: 14px;
+}
+.hero-step {
+  display: grid;
+  grid-template-columns: 32px 1fr;
+  gap: 12px;
+  align-items: flex-start;
+}
+.hero-step-num {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--cream);
+  border: 1px solid var(--gray-100);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--nord-accent);
+}
+.hero-step h4 {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--nord-charcoal);
+  margin-bottom: 3px;
+}
+.hero-step p {
+  font-size: 12px;
+  color: var(--gray-500);
+  line-height: 1.5;
+  margin: 0;
+}
+
+/* Hero editorial image */
+.hero-preview {
+  min-width: 0;
+  position: relative;
+  display: flex;
+  padding-top: 49px;
+}
+.hero-image-card {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  height: 100%;
+  border-radius: 28px;
+  background: var(--cream);
+  border: 1px solid rgba(0,0,0,0.06);
+  box-shadow: 0 24px 64px rgba(0,0,0,0.13);
+}
+.hero-image-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(135deg, rgba(0,0,0,0.20) 0%, transparent 34%),
+    linear-gradient(0deg, rgba(0,0,0,0.20) 0%, transparent 30%),
+    radial-gradient(circle at 88% 12%, rgba(196,152,90,0.18), transparent 36%);
+  pointer-events: none;
+}
+.hero-image-card img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: center;
+  transform: scale(1.01);
+}
+.hero-image-frame {
+  position: absolute;
+  inset: 16px;
+  z-index: 2;
+  border: 1px solid rgba(255,255,255,0.34);
+  border-radius: 18px;
+  pointer-events: none;
+}
+
+/* ══════════════════════
+   SECTION HEADERS
+   ══════════════════════ */
+.section-label {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: var(--nord-accent);
+  margin-bottom: 8px;
+}
+.section-title {
+  font-size: 30px;
+  font-weight: 400;
+  color: var(--nord-black);
+  margin-bottom: 8px;
+}
+.section-subtitle {
+  font-size: 15px;
+  color: var(--gray-500);
+  margin-bottom: 40px;
+  line-height: 1.6;
+}
+
+/* ══════════════════════
+   PRODUCT GRID
+   ══════════════════════ */
+.product-section {
+  padding: 44px 0 56px;
+}
+.product-row {
+  display: grid;
+  gap: 16px;
+}
+.product-row.featured {
+  grid-template-columns: 1fr 1fr;
+}
+.product-row.addons {
+  grid-template-columns: repeat(4, 1fr);
+}
+.supplemental-section {
+  background: var(--off-white);
+  border-top: 1px solid var(--gray-100);
+  border-bottom: 1px solid var(--gray-100);
+  padding: 56px 0 64px;
+}
+.supplemental-section .section-label {
+  color: #2A5C7A;
+}
+
+/* Product Card */
+.product-card {
+  background: var(--white);
+  border: 1px solid var(--gray-100);
+  border-radius: var(--radius-lg);
+  padding: 28px;
+  transition: all 0.35s ease;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+.product-card:hover {
+  border-color: var(--gray-200);
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+}
+
+.card-badge {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 4px 12px;
+  border-radius: 100px;
+}
+.card-badge.recommended { background: var(--nord-black); color: var(--white); }
+
+.card-icon {
+  width: 48px; height: 48px;
+  border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 16px;
+}
+.card-name {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--nord-charcoal);
+  margin-bottom: 4px;
+}
+.plan-name {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  line-height: 1;
+}
+.plan-name .laso-wordmark {
+  width: 56px;
+  height: auto;
+  flex-shrink: 0;
+}
+.plan-name-pipe {
+  color: currentColor;
+  font-size: 19px;
+  font-weight: 300;
+  line-height: 1;
+  flex: 0 0 auto;
+  display: inline-block;
+  transform: translateY(1px);
+}
+.plan-name .colonial-wordmark {
+  width: 96px;
+  height: auto;
+  flex-shrink: 0;
+}
+.plan-name span:not(.plan-name-pipe) {
+  display: inline-block;
+  padding-top: 2px;
+}
+.addon-card .plan-name {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  line-height: 1.2;
+}
+.addon-card .plan-name .colonial-wordmark {
+  width: 108px;
+}
+.addon-card .card-features li {
+  align-items: flex-start;
+}
+.card-tagline {
+  font-size: 13px;
+  color: var(--gray-500);
+  margin-bottom: 16px;
+  line-height: 1.55;
+  flex-grow: 1;
+}
+.card-features {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-bottom: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--gray-100);
+}
+.card-features li {
+  font-size: 13px;
+  color: var(--gray-500);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.card-features li .feat-check {
+  color: var(--success);
+  font-size: 13px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+.card-features li .feat-highlight {
+  color: var(--nord-accent);
+  font-weight: 600;
+}
+.card-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: auto;
+  padding-top: 20px;
+  border-top: 1px solid var(--gray-100);
+}
+.card-price {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--nord-black);
+}
+.card-price span { font-size: 13px; font-weight: 400; color: var(--gray-400); }
+
+.card-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.learn-more-link {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--nord-accent);
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  white-space: nowrap;
+  transition: color 0.2s;
+}
+.learn-more-link:hover { color: var(--nord-black); }
+
+.enroll-btn {
+  padding: 10px 22px;
+  border-radius: 100px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s;
+  border: none;
+  letter-spacing: 0.02em;
+  background: var(--nord-black);
+  color: var(--white);
+  text-decoration: none;
+  display: inline-block;
+}
+.enroll-btn:hover { background: var(--nord-dark); transform: scale(1.02); }
+.cart-add-btn {
+  min-width: 106px;
+}
+.cart-add-btn.selected {
+  background: var(--success);
+}
+.cart-add-btn.selected:hover {
+  background: #255B43;
+}
+.checkout-card {
+  margin-top: 34px;
+  background: linear-gradient(135deg, var(--white) 0%, #FBFAF7 100%);
+  border: 1px solid rgba(10, 22, 43, 0.12);
+  border-radius: 28px;
+  box-shadow: 0 24px 70px rgba(10, 22, 43, 0.16), 0 1px 0 rgba(255,255,255,0.8) inset;
+  padding: 34px;
+  display: grid;
+  grid-template-columns: minmax(300px, 1.15fr) minmax(260px, 0.95fr) minmax(220px, 0.75fr);
+  gap: 28px;
+  align-items: stretch;
+  position: relative;
+  overflow: hidden;
+}
+.checkout-card::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 7px;
+  background: linear-gradient(180deg, var(--nord-accent), var(--nord-black));
+}
+.checkout-main,
+.checkout-summary-panel,
+.checkout-total-panel {
+  position: relative;
+  z-index: 1;
+}
+.checkout-main {
+  display: flex;
+  flex-direction: column;
+  min-height: 250px;
+}
+.checkout-kicker {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--nord-accent);
+  margin-bottom: 8px;
+}
+.checkout-title {
+  font-family: 'Libre Baskerville', Georgia, serif;
+  font-size: 28px;
+  line-height: 1.16;
+  color: var(--nord-black);
+  max-width: 440px;
+}
+.checkout-note {
+  font-size: 14px;
+  color: var(--gray-600);
+  line-height: 1.65;
+  margin-top: 14px;
+  max-width: 500px;
+}
+.checkout-confidence {
+  display: grid;
+  gap: 12px;
+  margin-top: auto;
+  padding-top: 24px;
+}
+.checkout-confidence-item {
+  display: grid;
+  grid-template-columns: 30px 1fr;
+  gap: 12px;
+  align-items: flex-start;
+}
+.checkout-confidence-icon {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--cream);
+  color: var(--nord-accent);
+  font-weight: 800;
+  font-size: 14px;
+}
+.checkout-confidence-item strong {
+  display: block;
+  color: var(--nord-charcoal);
+  font-size: 13px;
+  margin-bottom: 3px;
+}
+.checkout-confidence-item span:not(.checkout-confidence-icon) {
+  display: block;
+  color: var(--gray-500);
+  font-size: 13px;
+  line-height: 1.45;
+}
+.checkout-summary-panel {
+  background: rgba(255,255,255,0.74);
+  border: 1px solid rgba(10, 22, 43, 0.08);
+  border-radius: 22px;
+  padding: 22px;
+  box-shadow: 0 10px 30px rgba(10, 22, 43, 0.06);
+}
+.checkout-summary-title {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--nord-black);
+  margin-bottom: 14px;
+}
+.cart-items {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+.cart-items li {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  font-size: 14px;
+  color: var(--gray-600);
+  padding: 11px 0;
+  border-top: 1px solid rgba(10, 22, 43, 0.08);
+}
+.cart-items li:first-child { border-top: none; padding-top: 0; }
+.cart-items strong {
+  color: var(--nord-charcoal);
+  font-weight: 800;
+  white-space: nowrap;
+}
+.cart-empty {
+  font-size: 13px;
+  color: var(--gray-500);
+  line-height: 1.5;
+  padding: 16px;
+  background: var(--gray-50);
+  border: 1px dashed var(--gray-200);
+  border-radius: 16px;
+}
+.checkout-total-panel {
+  background: var(--nord-black);
+  color: var(--white);
+  border-radius: 22px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: 0 18px 44px rgba(10, 22, 43, 0.22);
+}
+.checkout-total {
+  font-size: 12px;
+  color: rgba(255,255,255,0.68);
+  text-align: left;
+  white-space: nowrap;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-weight: 700;
+}
+.checkout-total strong {
+  display: block;
+  font-size: 42px;
+  line-height: 1.05;
+  color: var(--white);
+  letter-spacing: -0.04em;
+  margin-top: 8px;
+}
+.checkout-total-detail,
+.checkout-fineprint {
+  font-size: 12px;
+  color: rgba(255,255,255,0.62);
+  line-height: 1.5;
+  margin-top: 12px;
+}
+.checkout-btn {
+  padding: 14px 24px;
+  border-radius: 100px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  color: var(--nord-black);
+  background: var(--white);
+  text-align: center;
+  transition: all 0.25s;
+  display: block;
+  box-shadow: 0 10px 24px rgba(0,0,0,0.18);
+}
+.checkout-btn:hover {
+  background: #F4EFE5;
+  transform: translateY(-1px);
+}
+.checkout-btn.disabled {
+  background: rgba(255,255,255,0.18);
+  color: rgba(255,255,255,0.58);
+  box-shadow: none;
+  pointer-events: none;
+}
+
+/* ══════════════════════
+   FOOTER
+   ══════════════════════ */
+.footer {
+  padding: 36px 0;
+  border-top: 1px solid var(--gray-100);
+  text-align: center;
+}
+.footer p { font-size: 13px; color: var(--gray-400); }
+.footer a { color: var(--gray-500); text-decoration: none; transition: color 0.2s; }
+.footer a:hover { color: var(--nord-black); }
+.footer .powered {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  font-size: 11px;
+  margin-top: 6px;
+  color: var(--gray-300);
+}
+.footer .powered .laso-wordmark {
+  width: 58px;
+  height: auto;
+  opacity: 0.72;
+}
+
+/* Plan Details Modal */
+.plan-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.45);
+  backdrop-filter: blur(4px);
+  z-index: 2000;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+.plan-modal-overlay.active { display: flex; }
+.plan-modal {
+  background: var(--white);
+  border: 1px solid var(--gray-100);
+  border-radius: var(--radius-xl);
+  max-width: 520px;
+  width: 100%;
+  max-height: 85vh;
+  overflow-y: auto;
+  padding: 32px;
+  position: relative;
+}
+.plan-modal-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  border: 1px solid var(--gray-100);
+  background: var(--gray-50);
+  color: var(--gray-500);
+  font-size: 16px;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: all 0.2s;
+}
+.plan-modal-close:hover { background: var(--gray-100); color: var(--nord-black); }
+.plan-modal .pm-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 14px;
+  border-radius: 100px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+.plan-modal .pm-pill.essential { background: var(--cream); color: var(--nord-accent); }
+.plan-modal .pm-pill.complete { background: var(--nord-black); color: var(--white); }
+.plan-modal .pm-pill .laso-wordmark {
+  width: 52px;
+  height: auto;
+}
+.plan-modal .pm-heading {
+  font-family: 'Libre Baskerville', serif;
+  font-size: 22px;
+  font-weight: 400;
+  color: var(--nord-black);
+  margin-bottom: 8px;
+}
+.plan-modal .pm-sub {
+  font-size: 14px;
+  color: var(--gray-500);
+  margin-bottom: 24px;
+  line-height: 1.55;
+}
+.plan-modal .pm-section {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+  padding-top: 16px;
+  border-top: 1px solid var(--gray-100);
+}
+.plan-modal .pm-section:first-of-type { border-top: none; padding-top: 0; }
+.plan-modal .pm-section-title {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--nord-charcoal);
+}
+.plan-modal .pm-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 16px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.plan-modal .pm-list li {
+  font-size: 14px;
+  color: var(--gray-600);
+  padding-left: 20px;
+  position: relative;
+}
+.plan-modal .pm-list li::before {
+  content: '';
+  position: absolute;
+  left: 4px;
+  top: 7px;
+  width: 6px; height: 6px;
+  border-radius: 50%;
+}
+.plan-modal .pm-list.connect li::before { background: var(--nord-black); }
+.plan-modal .pm-list.meds li::before { background: var(--nord-accent); }
+.plan-modal .pm-list.therapy li::before { background: var(--nord-black); }
+.plan-modal .pm-list.general li::before { background: var(--gray-200); }
+.plan-modal .pm-divider {
+  height: 1px;
+  background: var(--gray-100);
+  margin: 8px 0 16px;
+}
+.plan-modal .pm-close-btn {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid var(--gray-100);
+  border-radius: 100px;
+  background: transparent;
+  color: var(--gray-500);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 8px;
+  transition: all 0.2s;
+}
+.plan-modal .pm-close-btn:hover { background: var(--gray-50); color: var(--nord-black); }
+
+/* ══════════════════════
+   MOBILE
+   ══════════════════════ */
+@media (max-width: 1040px) {
+  .hero-inner { grid-template-columns: minmax(0, 1fr) minmax(320px, 0.9fr); gap: 36px; }
+  .product-row.addons { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 768px) {
+  .hero { padding: 48px 0 64px; }
+  .hero-inner { grid-template-columns: 1fr; gap: 32px; align-items: start; }
+  .hero-text { max-width: 100%; }
+  .hero h1 { font-size: 32px; }
+  .hero p { font-size: 15px; }
+  .hero-instructions { padding: 18px; }
+  .hero-preview { min-width: 0; width: 100%; display: block; padding-top: 0; }
+  .hero-image-card { height: auto; aspect-ratio: 3 / 2; border-radius: 18px; }
+  .hero-image-frame { inset: 12px; border-radius: 14px; }
+  .product-row.featured { grid-template-columns: 1fr; }
+  .product-row.addons { grid-template-columns: 1fr; }
+  .checkout-card { grid-template-columns: 1fr; align-items: stretch; padding: 26px 24px; gap: 20px; }
+  .checkout-main { min-height: 0; }
+  .checkout-title { font-size: 24px; }
+  .checkout-total-panel { min-height: 220px; }
+  .checkout-total { text-align: left; }
+  .nav-links a:not(:last-child) { display: none; }
+  .nav-brand { display: none; }
+  .nav-divider { display: none; }
+  .container { padding: 0 20px; }
+  .section-title { font-size: 24px; }
+  .card-name { font-size: 17px; }
+  .plan-name .laso-wordmark { width: 52px; }
+  .plan-name-pipe { font-size: 17px; }
+  .plan-name .colonial-wordmark { width: 88px; }
+  .card-price { font-size: 22px; }
+}
+@media (max-width: 480px) {
+  .hero h1 { font-size: 28px; }
+  .hero-instructions-title { font-size: 17px; }
+  .hero-step { grid-template-columns: 30px 1fr; }
+  .hero-step-num { width: 30px; height: 30px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ══════════ NAV ══════════ -->
+<nav class="nav">
+  <div class="container">
+    <div class="nav-logo">
+      <span class="nav-wordmark">Nordstrom</span>
+      <div class="nav-divider"></div>
+      <div class="nav-brand">Benefits</div>
+    </div>
+    <div class="nav-links">
+      <a href="#plans">Health Access</a>
+      <a href="#supplemental">Supplemental</a>
+      <a href="#checkout">Cart</a>
+      <a href="mailto:cs@lasohealth.com">Support</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ══════════ HERO ══════════ -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-inner">
+      <div class="hero-text">
+        <div class="hero-badge">
+          <span class="dot"></span>
+          Enrollment Open
+        </div>
+        <h1>Your benefits,<br><em>your way</em></h1>
+        <p>Real healthcare for you and your family: virtual doctor visits, licensed therapy, and prescription savings all in one place with zero copays, plus discounted in-person care nationwide.</p>
+        <div class="hero-instructions" aria-label="How it works">
+          <div class="hero-instructions-label">How It Works</div>
+          <div class="hero-instructions-title">A simple benefits checkout.</div>
+          <ol class="hero-steps">
+            <li class="hero-step">
+              <div class="hero-step-num">1</div>
+              <div>
+                <h4>Choose your Health Access Plan</h4>
+                <p>Pick LASO Essentials or Complete as the foundation for everyday care.</p>
+              </div>
+            </li>
+            <li class="hero-step">
+              <div class="hero-step-num">2</div>
+              <div>
+                <h4>Add Colonial Life protection</h4>
+                <p>Select any supplemental insurance products that fit your household.</p>
+              </div>
+            </li>
+            <li class="hero-step">
+              <div class="hero-step-num">3</div>
+              <div>
+                <h4>Check out once</h4>
+                <p>Review the cart, confirm your monthly total, and complete enrollment in one flow.</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </div>
+      <!-- Editorial retail hero image -->
+      <div class="hero-preview" aria-label="Editorial retail service scene">
+        <div class="hero-image-card">
+          <img id="heroShot" src="assets/hero-retail-coat-rack.jpg" alt="Stylish retail associate helping a customer choose a coat in an upscale department store">
+          <div class="hero-image-frame" aria-hidden="true"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ HEALTHCARE PLANS ══════════ -->
+<section class="product-section" id="plans">
+  <div class="container">
+    <div class="section-label">Healthcare</div>
+    <div class="section-title">Choose your health access plan.</div>
+    <div class="section-subtitle">Nordstrom employee benefit, delivered by LASO. Virtual care, in-person care, therapy, and prescription savings. Select the plan that fits your needs.</div>
+
+    <div class="product-row featured">
+      <!-- Essential Health -->
+      <div class="product-card">
+        <div class="card-icon" style="background: var(--nord-accent-muted);"><i data-lucide="stethoscope" style="width:22px;height:22px;color:var(--nord-accent);"></i></div>
+        <div class="card-name plan-name">
+          <img class="laso-wordmark" src="assets/laso-wordmark-navy.svg" alt="LASO Health">
+          <span class="plan-name-pipe" aria-hidden="true">|</span>
+          <span>Essentials</span>
+        </div>
+        <div class="card-tagline">Virtual doctor visits, nationwide in-person care access, and prescription savings.</div>
+        <ul class="card-features">
+          <li><span class="feat-check">✓</span> Virtual Doctor Visits: <span class="feat-highlight">$0 copay</span></li>
+          <li><span class="feat-check">✓</span> In-Person Care: <span class="feat-highlight">400,000+ providers, avg. 34-53% savings</span></li>
+          <li><span class="feat-check">✓</span> Rx Savings: up to 80% off at 80,000+ pharmacies</li>
+          <li><span class="feat-check">✓</span> Text, phone, or video visits</li>
+          <li><span class="feat-check">✓</span> Bilingual providers (EN/ES)</li>
+          <li><span class="feat-check">✓</span> Instant activation</li>
+        </ul>
+        <div class="card-bottom">
+          <div class="card-price">$29 <span>/mo</span></div>
+          <div class="card-actions">
+            <a class="learn-more-link" onclick="openModal('essential')">Plan Details</a>
+            <button type="button" class="enroll-btn cart-add-btn" data-cart-id="essential" data-cart-group="health" data-cart-name="LASO Essentials" data-cart-price="29" data-cart-href="https://start.lasohealth.com/ch-test-cm">Add to cart</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Complete Health -->
+      <div class="product-card">
+        <span class="card-badge recommended">Recommended</span>
+        <div class="card-icon" style="background: var(--nord-accent-muted);"><i data-lucide="brain" style="width:22px;height:22px;color:var(--nord-accent);"></i></div>
+        <div class="card-name plan-name">
+          <img class="laso-wordmark" src="assets/laso-wordmark-navy.svg" alt="LASO Health">
+          <span class="plan-name-pipe" aria-hidden="true">|</span>
+          <span>Complete</span>
+        </div>
+        <div class="card-tagline">Everything in Essentials, plus unlimited licensed therapy with first 5 sessions/mo at $0.</div>
+        <ul class="card-features">
+          <li><span class="feat-check">✓</span> Virtual Doctor Visits: <span class="feat-highlight">$0 copay</span></li>
+          <li><span class="feat-check">✓</span> In-Person Care: <span class="feat-highlight">400,000+ providers, avg. 34-53% savings</span></li>
+          <li><span class="feat-check">✓</span> Unlimited Therapy: <span class="feat-highlight">$0 for first 5/mo, $85 after</span></li>
+          <li><span class="feat-check">✓</span> Rx Savings: up to 80% off at 80,000+ pharmacies</li>
+          <li><span class="feat-check">✓</span> Text, phone, or video visits</li>
+          <li><span class="feat-check">✓</span> Bilingual providers (EN/ES)</li>
+          <li><span class="feat-check">✓</span> Instant activation</li>
+        </ul>
+        <div class="card-bottom">
+          <div class="card-price">$39 <span>/mo</span></div>
+          <div class="card-actions">
+            <a class="learn-more-link" onclick="openModal('complete')">Plan Details</a>
+            <button type="button" class="enroll-btn cart-add-btn" data-cart-id="complete" data-cart-group="health" data-cart-name="LASO Complete" data-cart-price="39" data-cart-href="https://start.lasohealth.com/ch-test-cmt">Add to cart</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ SUPPLEMENTAL INSURANCE ══════════ -->
+<section class="product-section supplemental-section" id="supplemental">
+  <div class="container">
+    <div class="section-label">Supplemental Insurance</div>
+    <div class="section-title">Add Colonial Life protection.</div>
+    <div class="section-subtitle">Supplemental insurance from Colonial Life. Choose optional products now, then review everything together in one checkout cart.</div>
+
+    <div class="product-row addons">
+      <div class="product-card addon-card">
+        <div class="card-icon" style="background: rgba(42,92,122,0.12);"><i data-lucide="heart-pulse" style="width:22px;height:22px;color:#2A5C7A;"></i></div>
+        <div class="card-name plan-name">
+          <img class="colonial-wordmark" src="assets/colonial-life-logo-blue.svg" alt="Colonial Life">
+          <span>Critical Illness</span>
+        </div>
+        <div class="card-tagline">Cash benefit if a covered diagnosis interrupts work, travel, or family routines.</div>
+        <ul class="card-features">
+          <li><span class="feat-check">✓</span> Helps cover deductibles, bills, or travel</li>
+          <li><span class="feat-check">✓</span> Lump-sum payment after covered diagnosis</li>
+          <li><span class="feat-check">✓</span> Coverage travels with the employee</li>
+        </ul>
+        <div class="card-bottom">
+          <div class="card-price">$12 <span>/mo</span></div>
+          <div class="card-actions">
+            <button type="button" class="enroll-btn cart-add-btn" data-cart-id="critical" data-cart-group="addon" data-cart-name="Critical Illness" data-cart-price="12">Add to cart</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card addon-card">
+        <span class="card-badge recommended">Popular</span>
+        <div class="card-icon" style="background: rgba(42,92,122,0.12);"><i data-lucide="building-2" style="width:22px;height:22px;color:#2A5C7A;"></i></div>
+        <div class="card-name plan-name">
+          <img class="colonial-wordmark" src="assets/colonial-life-logo-blue.svg" alt="Colonial Life">
+          <span>Hospital Indemnity</span>
+        </div>
+        <div class="card-tagline">Extra cash support when a covered hospital stay creates out-of-pocket costs.</div>
+        <ul class="card-features">
+          <li><span class="feat-check">✓</span> Admission and daily stay benefits</li>
+          <li><span class="feat-check">✓</span> Helps with childcare, meals, and bills</li>
+          <li><span class="feat-check">✓</span> Pairs cleanly with health access</li>
+        </ul>
+        <div class="card-bottom">
+          <div class="card-price">$14 <span>/mo</span></div>
+          <div class="card-actions">
+            <button type="button" class="enroll-btn cart-add-btn" data-cart-id="hospital" data-cart-group="addon" data-cart-name="Hospital Indemnity" data-cart-price="14">Add to cart</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card addon-card">
+        <div class="card-icon" style="background: rgba(42,92,122,0.12);"><i data-lucide="shield-check" style="width:22px;height:22px;color:#2A5C7A;"></i></div>
+        <div class="card-name plan-name">
+          <img class="colonial-wordmark" src="assets/colonial-life-logo-blue.svg" alt="Colonial Life">
+          <span>Accident Insurance</span>
+        </div>
+        <div class="card-tagline">Simple coverage for urgent expenses after a covered injury or accident.</div>
+        <ul class="card-features">
+          <li><span class="feat-check">✓</span> Helps with ER, urgent care, and follow-up</li>
+          <li><span class="feat-check">✓</span> Useful for families and active employees</li>
+          <li><span class="feat-check">✓</span> Cash benefit paid directly to the member</li>
+        </ul>
+        <div class="card-bottom">
+          <div class="card-price">$7 <span>/mo</span></div>
+          <div class="card-actions">
+            <button type="button" class="enroll-btn cart-add-btn" data-cart-id="accident" data-cart-group="addon" data-cart-name="Accident Insurance" data-cart-price="7">Add to cart</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card addon-card">
+        <div class="card-icon" style="background: rgba(42,92,122,0.12);"><i data-lucide="users" style="width:22px;height:22px;color:#2A5C7A;"></i></div>
+        <div class="card-name plan-name">
+          <img class="colonial-wordmark" src="assets/colonial-life-logo-blue.svg" alt="Colonial Life">
+          <span>Life Insurance</span>
+        </div>
+        <div class="card-tagline">A straightforward way to add financial protection for people who depend on you.</div>
+        <ul class="card-features">
+          <li><span class="feat-check">✓</span> Family protection in the same checkout</li>
+          <li><span class="feat-check">✓</span> Simple employee-paid monthly premium</li>
+          <li><span class="feat-check">✓</span> Keep the benefit visible with the rest</li>
+        </ul>
+        <div class="card-bottom">
+          <div class="card-price">$10 <span>/mo</span></div>
+          <div class="card-actions">
+            <button type="button" class="enroll-btn cart-add-btn" data-cart-id="life" data-cart-group="addon" data-cart-name="Life Insurance" data-cart-price="10">Add to cart</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="checkout-card" id="checkout">
+      <div class="checkout-main">
+        <div class="checkout-kicker">Final Review</div>
+        <div class="checkout-title">Review your selections before checkout.</div>
+        <div class="checkout-note">This is the last stop before purchase. Confirm your LASO health access plan, any Colonial Life add-ons, and the monthly amount you want to carry forward.</div>
+        <div class="checkout-confidence">
+          <div class="checkout-confidence-item">
+            <span class="checkout-confidence-icon">✓</span>
+            <div>
+              <strong>Clear foundation</strong>
+              <span>One LASO plan anchors the cart and unlocks checkout.</span>
+            </div>
+          </div>
+          <div class="checkout-confidence-item">
+            <span class="checkout-confidence-icon">✓</span>
+            <div>
+              <strong>Only what you selected</strong>
+              <span>Colonial Life products stay optional and visible in the final total.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="checkout-summary-panel">
+        <div class="checkout-summary-title">Selected benefits</div>
+        <div class="cart-empty" id="cartEmpty">No items selected yet. Choose a LASO plan to unlock checkout.</div>
+        <ul class="cart-items" id="cartItems" aria-live="polite"></ul>
+      </div>
+      <div class="checkout-total-panel">
+        <div>
+          <div class="checkout-total">
+            Monthly total
+            <strong id="cartTotal">$0/mo</strong>
+          </div>
+          <div class="checkout-total-detail">Estimated member-paid amount before final enrollment confirmation.</div>
+        </div>
+        <div>
+          <a class="checkout-btn disabled" id="checkoutBtn" href="#checkout" aria-disabled="true">Choose a LASO plan first</a>
+          <div class="checkout-fineprint">You can still review plan details before completing purchase.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ FOOTER ══════════ -->
+<footer class="footer">
+  <div class="container">
+    <p>Nordstrom Benefits &middot; <a href="mailto:cs@lasohealth.com">Contact Support</a></p>
+    <p class="powered">Powered by <a href="https://lasohealth.com" target="_blank" aria-label="LASO Health"><img class="laso-wordmark" src="assets/laso-wordmark-navy.svg" alt="LASO Health"></a></p>
+  </div>
+</footer>
+
+<!-- Plan Details Modals -->
+<div class="plan-modal-overlay" id="modal-essential" onclick="if(event.target===this)closeModal()">
+  <div class="plan-modal">
+    <button class="plan-modal-close" onclick="closeModal()">&#x2715;</button>
+    <span class="pm-pill essential"><img class="laso-wordmark" src="assets/laso-wordmark-navy.svg" alt="LASO Health"><span>Essentials</span></span>
+    <div class="pm-heading">Virtual + in-person care for everyday needs.</div>
+    <div class="pm-sub">See what's included and how it can support you and your family's health.</div>
+
+    <div class="pm-section">
+      <i data-lucide="stethoscope" style="width:26px;height:26px;color:var(--nord-black);"></i>
+      <span class="pm-section-title">Connect: Virtual Care</span>
+    </div>
+    <ul class="pm-list connect">
+      <li>Talk to an MD in seconds</li>
+      <li>Available 24/7/365</li>
+      <li>Can prescribe and refill meds</li>
+      <li>Unlimited visits</li>
+      <li>Talk or text</li>
+    </ul>
+
+    <div class="pm-section">
+      <i data-lucide="building-2" style="width:26px;height:26px;color:var(--nord-black);"></i>
+      <span class="pm-section-title">In-Person Care</span>
+    </div>
+    <ul class="pm-list connect">
+      <li>62,000+ primary care physicians</li>
+      <li>342,000+ specialists</li>
+      <li>1,330+ hospitals</li>
+      <li>61,500+ ancillary facilities</li>
+      <li>Urgent care, ER, lab, x-ray, and more</li>
+      <li>Average savings of 34-53% off standard rates</li>
+      <li>All 50 states covered</li>
+    </ul>
+
+    <div class="pm-section">
+      <i data-lucide="pill" style="width:26px;height:26px;color:var(--nord-accent);"></i>
+      <span class="pm-section-title">Meds</span>
+    </div>
+    <ul class="pm-list meds">
+      <li>Up to 90% off Rx retail prices</li>
+      <li>Better pricing than GoodRx</li>
+      <li>80,000+ pharmacy locations</li>
+    </ul>
+
+    <div class="pm-divider"></div>
+    <ul class="pm-list general">
+      <li>Up to 6 family members included</li>
+      <li>100% Licensed Providers</li>
+      <li>No co-pays or hidden fees for virtual care</li>
+      <li>Available nationwide</li>
+    </ul>
+    <button class="pm-close-btn" onclick="closeModal()">Close</button>
+  </div>
+</div>
+
+<div class="plan-modal-overlay" id="modal-complete" onclick="if(event.target===this)closeModal()">
+  <div class="plan-modal">
+    <button class="plan-modal-close" onclick="closeModal()">&#x2715;</button>
+    <span class="pm-pill complete"><img class="laso-wordmark" src="assets/laso-wordmark-white.svg" alt="LASO Health"><span>Complete</span></span>
+    <div class="pm-heading">Virtual + in-person care, plus mental health support.</div>
+    <div class="pm-sub">See what's included and how it can support you and your family's health.</div>
+
+    <div class="pm-section">
+      <i data-lucide="stethoscope" style="width:26px;height:26px;color:var(--nord-black);"></i>
+      <span class="pm-section-title">Connect: Virtual Care</span>
+    </div>
+    <ul class="pm-list connect">
+      <li>Talk to an MD in seconds</li>
+      <li>Available 24/7/365</li>
+      <li>Can prescribe and refill meds</li>
+      <li>Unlimited visits</li>
+      <li>Talk or text</li>
+    </ul>
+
+    <div class="pm-section">
+      <i data-lucide="building-2" style="width:26px;height:26px;color:var(--nord-black);"></i>
+      <span class="pm-section-title">In-Person Care</span>
+    </div>
+    <ul class="pm-list connect">
+      <li>62,000+ primary care physicians</li>
+      <li>342,000+ specialists</li>
+      <li>1,330+ hospitals</li>
+      <li>61,500+ ancillary facilities</li>
+      <li>Urgent care, ER, lab, x-ray, and more</li>
+      <li>Average savings of 34-53% off standard rates</li>
+      <li>All 50 states covered</li>
+    </ul>
+
+    <div class="pm-section">
+      <i data-lucide="pill" style="width:26px;height:26px;color:var(--nord-accent);"></i>
+      <span class="pm-section-title">Meds</span>
+    </div>
+    <ul class="pm-list meds">
+      <li>Up to 90% off Rx retail prices</li>
+      <li>Better pricing than GoodRx</li>
+      <li>80,000+ pharmacy locations</li>
+    </ul>
+
+    <div class="pm-section">
+      <i data-lucide="brain" style="width:26px;height:26px;color:var(--nord-black);"></i>
+      <span class="pm-section-title">Therapy</span>
+    </div>
+    <ul class="pm-list therapy">
+      <li>Unlimited sessions: first 5/month at $0, $85/session after</li>
+      <li>Appointments within 1-2 days</li>
+      <li>100% licensed therapists</li>
+      <li>50+ conditions treated</li>
+      <li>Talk or text</li>
+    </ul>
+
+    <div class="pm-divider"></div>
+    <ul class="pm-list general">
+      <li>Up to 6 family members included</li>
+      <li>100% Licensed Providers</li>
+      <li>No co-pays or hidden fees for virtual care</li>
+      <li>Available nationwide</li>
+    </ul>
+    <button class="pm-close-btn" onclick="closeModal()">Close</button>
+  </div>
+</div>
+
+<!-- ══════════ JAVASCRIPT ══════════ -->
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  if (typeof lucide !== 'undefined') lucide.createIcons();
+
+  const heroShots = {
+    coat: {
+      src: 'assets/hero-retail-coat-rack.jpg',
+      alt: 'Stylish retail associate helping a customer choose a coat in an upscale department store'
+    },
+    shoe: {
+      src: 'assets/hero-retail-shoe-salon.jpg',
+      alt: 'Retail associate presenting shoes to a customer in an upscale shoe salon'
+    },
+    accessories: {
+      src: 'assets/hero-retail-accessories-balcony.jpg',
+      alt: 'Retail associate guiding a customer through a luxury accessories department from an elevated angle'
+    }
+  };
+  const requestedShot = new URLSearchParams(window.location.search).get('shot');
+  const selectedShot = heroShots[requestedShot];
+  const heroImage = document.getElementById('heroShot');
+  if (heroImage && selectedShot) {
+    heroImage.src = selectedShot.src;
+    heroImage.alt = selectedShot.alt;
+  }
+
+  const cartButtons = Array.from(document.querySelectorAll('.cart-add-btn'));
+  const cartItems = document.getElementById('cartItems');
+  const cartEmpty = document.getElementById('cartEmpty');
+  const cartTotal = document.getElementById('cartTotal');
+  const checkoutBtn = document.getElementById('checkoutBtn');
+  const cartState = { health: null, addons: new Map() };
+
+  function itemFromButton(button) {
+    return {
+      id: button.dataset.cartId,
+      group: button.dataset.cartGroup,
+      name: button.dataset.cartName,
+      price: Number(button.dataset.cartPrice || 0),
+      href: button.dataset.cartHref || '#checkout'
+    };
+  }
+
+  function setButtonState(button, selected) {
+    button.classList.toggle('selected', selected);
+    button.textContent = selected ? 'Added' : 'Add to cart';
+    button.setAttribute('aria-pressed', String(selected));
+  }
+
+  function updateCart() {
+    if (!cartItems || !cartEmpty || !cartTotal || !checkoutBtn) return;
+    const selectedItems = [];
+    if (cartState.health) selectedItems.push(cartState.health);
+    selectedItems.push(...cartState.addons.values());
+
+    cartItems.innerHTML = '';
+    selectedItems.forEach(item => {
+      const li = document.createElement('li');
+      li.innerHTML = `<span>${item.name}</span><strong>$${item.price}/mo</strong>`;
+      cartItems.appendChild(li);
+    });
+
+    cartEmpty.style.display = selectedItems.length ? 'none' : 'block';
+    const total = selectedItems.reduce((sum, item) => sum + item.price, 0);
+    cartTotal.textContent = `$${total}/mo`;
+
+    const ready = Boolean(cartState.health);
+    checkoutBtn.classList.toggle('disabled', !ready);
+    checkoutBtn.setAttribute('aria-disabled', String(!ready));
+    checkoutBtn.href = ready ? cartState.health.href : '#checkout';
+    checkoutBtn.textContent = ready ? 'Continue to checkout' : 'Choose a LASO plan first';
+  }
+
+  cartButtons.forEach(button => {
+    button.setAttribute('aria-pressed', 'false');
+    button.addEventListener('click', () => {
+      const item = itemFromButton(button);
+      if (item.group === 'health') {
+        cartButtons
+          .filter(other => other.dataset.cartGroup === 'health' && other !== button)
+          .forEach(other => setButtonState(other, false));
+        cartState.health = item;
+        setButtonState(button, true);
+      } else {
+        const selected = !button.classList.contains('selected');
+        setButtonState(button, selected);
+        if (selected) cartState.addons.set(item.id, item);
+        else cartState.addons.delete(item.id);
+      }
+      updateCart();
+    });
+  });
+
+  updateCart();
+});
+
+function openModal(plan) {
+  document.getElementById('modal-' + plan).classList.add('active');
+  document.body.style.overflow = 'hidden';
+}
+function closeModal() {
+  document.querySelectorAll('.plan-modal-overlay').forEach(m => m.classList.remove('active'));
+  document.body.style.overflow = '';
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+</script>
+<script id="chat-config" type="application/json">
+{
+  "brandName": "Nordstrom Benefits",
+  "essential": {
+    "name": "Essentials",
+    "price": "$29/mo",
+    "description": "24/7 virtual doctor visits $0 copay, in-person care at 400,000+ providers (avg 34-53% savings), Rx savings up to 80% off at 80,000+ pharmacies, bilingual providers (EN/ES), <1 min wait, up to 6 family members included."
+  },
+  "complete": {
+    "name": "Complete",
+    "price": "$39/mo",
+    "description": "Everything in Essentials + unlimited licensed therapy at $0 copay (first 5 sessions/mo included, $85/additional session), appointments within 1-2 days, 50+ conditions treated, up to 6 family members included."
+  },
+  "enrollment": "Choose a health access plan, add optional Colonial Life supplemental insurance products, then continue to checkout from the cart.",
+  "supplemental": {
+    "carrier": "Colonial Life",
+    "products": [
+      "Critical Illness",
+      "Hospital Indemnity",
+      "Accident Insurance",
+      "Life Insurance"
+    ]
+  }
+}
+</script>
+<script src="chat-widget.js"></script>
+</body>
+</html>

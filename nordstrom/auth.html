@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nordstrom Benefits — Access</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Libre+Baskerville:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'DM Sans', -apple-system, sans-serif;
+  background: #FAFAF8;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  -webkit-font-smoothing: antialiased;
+}
+.gate {
+  background: #FFFFFF;
+  border: 1px solid #EDEDEB;
+  border-radius: 12px;
+  padding: 48px 40px;
+  max-width: 400px;
+  width: 100%;
+  text-align: center;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.04);
+}
+.gate-brand {
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 700;
+  font-size: 18px;
+  letter-spacing: 0.18em;
+  color: #000000;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+.gate-sub {
+  font-size: 13px;
+  color: #8C8C88;
+  margin-bottom: 32px;
+  letter-spacing: 0.02em;
+}
+.gate h2 {
+  font-family: 'Libre Baskerville', serif;
+  font-weight: 400;
+  font-size: 22px;
+  color: #1A1A1A;
+  margin-bottom: 8px;
+}
+.gate p {
+  font-size: 14px;
+  color: #6B6B67;
+  margin-bottom: 28px;
+  line-height: 1.5;
+}
+.gate input {
+  width: 100%;
+  padding: 14px 16px;
+  border: 1px solid #D4D4D0;
+  border-radius: 8px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 15px;
+  color: #1A1A1A;
+  text-align: center;
+  letter-spacing: 0.08em;
+  outline: none;
+  transition: border-color 0.2s;
+  margin-bottom: 16px;
+}
+.gate input:focus { border-color: #000000; }
+.gate input::placeholder { color: #B8B8B4; letter-spacing: 0.04em; }
+.gate button {
+  width: 100%;
+  padding: 14px;
+  background: #000000;
+  color: #FFFFFF;
+  border: none;
+  border-radius: 8px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.gate button:hover { background: #2C2C2C; }
+.gate-error {
+  color: #DC2626;
+  font-size: 13px;
+  margin-top: 12px;
+  display: none;
+}
+.gate-footer {
+  margin-top: 28px;
+  font-size: 11px;
+  color: #B8B8B4;
+}
+</style>
+</head>
+<body>
+<div class="gate">
+  <div class="gate-brand">Nordstrom</div>
+  <div class="gate-sub">Benefits Preview</div>
+  <h2>Enter access code</h2>
+  <p>This site is password-protected. Enter the code provided to continue.</p>
+  <form onsubmit="return checkAccess()">
+    <input type="password" id="accessCode" placeholder="Access code" autocomplete="off" autofocus>
+    <button type="submit">Continue</button>
+  </form>
+  <div class="gate-error" id="error">Incorrect access code. Please try again.</div>
+  <div class="gate-footer">Powered by LASO Health</div>
+</div>
+<script>
+function checkAccess() {
+  const code = document.getElementById('accessCode').value;
+  const hash = Array.from(new TextEncoder().encode(code)).reduce((h, b) => ((h << 5) - h + b) | 0, 0).toString(36);
+  // Hash of LASO2026 = precomputed
+  if (hash === getExpected()) {
+    sessionStorage.setItem('nordstrom_auth', '1');
+    window.location.href = 'site/';
+    return false;
+  }
+  document.getElementById('error').style.display = 'block';
+  document.getElementById('accessCode').value = '';
+  document.getElementById('accessCode').focus();
+  return false;
+}
+function getExpected() {
+  // Simple hash of "LASO2026"
+  const pw = [76,65,83,79,50,48,50,54];
+  return pw.reduce((h, b) => ((h << 5) - h + b) | 0, 0).toString(36);
+}
+</script>
+</body>
+</html>
